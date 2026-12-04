@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Keyward.App.Views.EntryEditorDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:vm="using:Keyward.App.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    PrimaryButtonText="{infra:Localize Key=Common_Save}"
+    CloseButtonText="{infra:Localize Key=Common_Cancel}"
+    DefaultButton="Primary"
+    Title="{x:Bind ViewModel.HeaderText, Mode=OneWay}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="560">
+        <StackPanel MaxWidth="460" MinWidth="260" Spacing="14">
+
+            <StackPanel.ChildrenTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromVerticalOffset="16" />
+                </TransitionCollection>
+            </StackPanel.ChildrenTransitions>
+
+            <ComboBox
+                x:Name="KindSelector"
+                Header="{infra:Localize Key=Field_Kind}"
+                HorizontalAlignment="Stretch"
+                SelectionChanged="OnKindSelectionChanged">
+                <ComboBoxItem Content="{infra:Localize Key=Kind_Login}" />
+                <ComboBoxItem Content="{infra:Localize Key=Kind_ApiKey}" />
+                <ComboBoxItem Content="{infra:Localize Key=Kind_SecureNote}" />
+            </ComboBox>
+
+            <TextBox
+                Header="{infra:Localize Key=Field_Title}"
+                MaxLength="200"
+                Text="{x:Bind ViewModel.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBox
+                Header="{infra:Localize Key=Field_Username}"
+                MaxLength="200"
+                Visibility="{x:Bind ViewModel.IsSecureNote, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
+                Text="{x:Bind ViewModel.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+            <!-- The secret, with a generator that matches the kind. -->
+            <StackPanel
+                Spacing="6"
+                Visibility="{x:Bind ViewModel.HasSecret, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <PasswordBox
+                        x:Name="PasswordField"
+                        Header="{x:Bind ViewModel.SecretLabel, Mode=OneWay}"
+                        PasswordRevealMode="Hidden"
+                        PasswordChanged="OnPasswordChanged" />
+
+                    <ToggleButton
+                        Grid.Column="1"
+                        VerticalAlignment="Bottom"
+                        Checked="OnRevealToggled"
+                        Unchecked="OnRevealToggled"
+                        ToolTipService.ToolTip="{infra:Localize Key=Common_Reveal}">
+                        <FontIcon FontSize="14" Glyph="&#xE7B3;" />
+                    </ToggleButton>
+
+                    <Button
+                        Grid.Column="2"
+                        VerticalAlignment="Bottom"
+                        Command="{x:Bind ViewModel.GenerateSecretCommand}"
+                        ToolTipService.ToolTip="{infra:Localize Key=Editor_Generate}">
+                        <FontIcon FontSize="14" Glyph="&#xE9A9;" />
+                    </Button>
+                </Grid>
+
+                <StackPanel
+                    Spacing="6"
+                    Visibility="{x:Bind ViewModel.ShowsStrength, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                    <ProgressBar
+                        Height="6"
+                        Minimum="0"
+                        Maximum="100"
+                        Foreground="{x:Bind ViewModel.Strength, Mode=OneWay, Converter={StaticResource StrengthToBrush}}"
+                        Value="{x:Bind ViewModel.Strength, Mode=OneWay, Converter={StaticResource StrengthToPercent}}" />
+
+                    <TextBlock
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{x:Bind ViewModel.Strength, Mode=OneWay, Converter={StaticResource StrengthToLabel}}" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Optional second factor. An entry without a seed simply has none. -->
+            <StackPanel
+                Spacing="4"
+                Visibility="{x:Bind ViewModel.HasSecret, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                <TextBox
+                    Header="{infra:Localize Key=Field_Totp}"
+                    PlaceholderText="otpauth://totp/... "
+                    MaxLength="1024"
+                    Text="{x:Bind ViewModel.TotpSecret, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock
+                    TextWrapping="Wrap"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="{infra:Localize Key=Editor_TotpHint}" />
+            </StackPanel>
+
+            <!-- API key specifics. -->
+            <StackPanel
+                Spacing="12"
+                Visibility="{x:Bind ViewModel.IsApiKey, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+
+                <ComboBox
+                    x:Name="EnvironmentSelector"
+                    Header="{infra:Localize Key=Field_Environment}"
+                    HorizontalAlignment="Stretch"
+                    SelectionChanged="OnEnvironmentSelectionChanged">
+                    <ComboBoxItem Content="{infra:Localize Key=Environment_Unspecified}" />
+                    <ComboBoxItem Content="{infra:Localize Key=Environment_Development}" />
+                    <ComboBoxItem Content="{infra:Localize Key=Environment_Staging}" />
+                    <ComboBoxItem Content="{infra:Localize Key=Environment_Production}" />
+                </ComboBox>
+
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox
+                        Header="{infra:Localize Key=Field_KeyPrefix}"
+                        PlaceholderText="sk_live_"
+                        MaxLength="32"
+                        Text="{x:Bind ViewModel.KeyPrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <ComboBox
+                        x:Name="FormatSelector"
+                        Grid.Column="1"
+                        Header="{infra:Localize Key=Field_KeyFormat}"
+                        HorizontalAlignment="Stretch"
+                        SelectionChanged="OnFormatSelectionChanged">
+                        <ComboBoxItem Content="Hex" />
+                        <ComboBoxItem Content="Base64URL" />
+                        <ComboBoxItem Content="Base32" />
+                    </ComboBox>
+                </Grid>
+
+                <TextBox
+                    Header="{infra:Localize Key=Field_Scopes}"
+                    AcceptsReturn="True"
+                    TextWrapping="Wrap"
+                    Height="70"
+                    MaxLength="2000"
+                    Text="{x:Bind ViewModel.Scopes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                <StackPanel
+                    Orientation="Horizontal"
+                    Spacing="10"
+                    Visibility="{x:Bind ViewModel.IsEditing, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                    <Button
+                        Command="{x:Bind ViewModel.RotateSecretCommand}"
+                        Content="{infra:Localize Key=Editor_Rotate}" />
+
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Visibility="{x:Bind ViewModel.HasRotationHistory, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                        Text="{x:Bind ViewModel.RotationSummary, Mode=OneWay}" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Expiry, including the perpetual option. -->
+            <StackPanel Spacing="8">
+                <ComboBox
+                    x:Name="ExpirySelector"
+                    Header="{infra:Localize Key=Field_Expiry}"
+                    HorizontalAlignment="Stretch"
+                    SelectionChanged="OnExpirySelectionChanged">
+                    <ComboBoxItem Content="{infra:Localize Key=Expiry_Inherit}" />
+                    <ComboBoxItem Content="{infra:Localize Key=Expiry_Date}" />
+                    <ComboBoxItem Content="{infra:Localize Key=Expiry_Never}" />
+                </ComboBox>
+
+                <CalendarDatePicker
+                    x:Name="ExpiryDatePicker"
+                    HorizontalAlignment="Stretch"
+                    PlaceholderText="{infra:Localize Key=Expiry_PickDate}"
+                    DateChanged="OnExpiryDateChanged"
+                    Visibility="{x:Bind ViewModel.IsExpiryDateVisible, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                <TextBlock
+                    TextWrapping="Wrap"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="{infra:Localize Key=Expiry_Hint}" />
+            </StackPanel>
+
+            <TextBox
+                Header="{infra:Localize Key=Field_Url}"
+                MaxLength="2048"
+                Visibility="{x:Bind ViewModel.IsSecureNote, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
+                Text="{x:Bind ViewModel.Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+            <ComboBox
+                Header="{infra:Localize Key=Editor_Folder}"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.Folders}"
+                SelectedItem="{x:Bind ViewModel.SelectedFolder, Mode=TwoWay}" />
+
+            <TextBox
+                Header="{infra:Localize Key=Field_Notes}"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                Height="110"
+                MaxLength="20000"
+                Text="{x:Bind ViewModel.Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+            <!-- Custom fields. Stored since the first release, editable since 1.4.0. -->
+            <StackPanel Spacing="8">
+                <TextBlock
+                    Style="{StaticResource FieldLabelStyle}"
+                    Text="{infra:Localize Key=Editor_CustomFields}" />
+
+                <ItemsControl ItemsSource="{x:Bind ViewModel.CustomFields}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CustomFieldRow">
+                            <Grid Margin="0,0,0,8" ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox
+                                    MaxLength="100"
+                                    PlaceholderText="{infra:Localize Key=Editor_CustomField_Name}"
+                                    Text="{x:Bind Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                <TextBox
+                                    Grid.Column="1"
+                                    MaxLength="5000"
+                                    PlaceholderText="{infra:Localize Key=Editor_CustomField_Value}"
+                                    Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                <!-- Marks a value as sensitive so the detail view masks it. -->
+                                <ToggleButton
+                                    Grid.Column="2"
+                                    IsChecked="{x:Bind IsProtected, Mode=TwoWay}"
+                                    ToolTipService.ToolTip="{infra:Localize Key=Editor_CustomField_Protected}">
+                                    <FontIcon FontSize="14" Glyph="&#xE72E;" />
+                                </ToggleButton>
+
+                                <Button
+                                    Grid.Column="3"
+                                    Click="OnRemoveCustomFieldClick"
+                                    ToolTipService.ToolTip="{infra:Localize Key=Editor_CustomField_Remove}">
+                                    <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                                </Button>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button
+                    HorizontalAlignment="Left"
+                    Command="{x:Bind ViewModel.AddCustomFieldCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon FontSize="14" Glyph="&#xE710;" />
+                        <TextBlock Text="{infra:Localize Key=Editor_CustomField_Add}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <InfoBar
+                IsOpen="{x:Bind ViewModel.StatusMessage, Mode=OneWay, Converter={StaticResource StringToBool}}"
+                IsClosable="False"
+                Severity="Informational"
+                Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" />
+
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

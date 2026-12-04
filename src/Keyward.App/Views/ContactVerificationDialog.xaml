@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Keyward.App.Views.ContactVerificationDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    PrimaryButtonText="{infra:Localize Key=Share_Verify_Confirm}"
+    CloseButtonText="{infra:Localize Key=Common_Cancel}"
+    DefaultButton="Close"
+    Title="{infra:Localize Key=Share_Verify_Title}">
+
+    <StackPanel MaxWidth="440" MinWidth="300" Spacing="14">
+
+        <TextBlock
+            TextWrapping="Wrap"
+            Style="{StaticResource BodyTextBlockStyle}"
+            Text="{infra:Localize Key=Share_Verify_Instructions}" />
+
+        <!-- The digits, big enough to read aloud without squinting. -->
+        <Border
+            Padding="16"
+            Background="{ThemeResource SurfaceMutedBrush}"
+            CornerRadius="{StaticResource CardCornerRadius}">
+            <TextBlock
+                x:Name="FingerprintText"
+                HorizontalAlignment="Center"
+                TextAlignment="Center"
+                TextWrapping="Wrap"
+                IsTextSelectionEnabled="True"
+                FontFamily="Consolas"
+                FontSize="18"
+                LineHeight="30" />
+        </Border>
+
+        <!-- Deliberately worded as a warning, not a hint. -->
+        <InfoBar
+            IsOpen="True"
+            IsClosable="False"
+            Severity="Warning"
+            Message="{infra:Localize Key=Share_Verify_Warning}" />
+
+        <CheckBox
+            x:Name="ConfirmCheckBox"
+            Checked="OnConfirmationChanged"
+            Unchecked="OnConfirmationChanged"
+            Content="{infra:Localize Key=Share_Verify_Checkbox}" />
+
+    </StackPanel>
+</ContentDialog>

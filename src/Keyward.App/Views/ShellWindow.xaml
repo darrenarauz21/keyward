@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Keyward.App.Views.ShellWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid x:Name="RootGrid">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="AppTitleBar" Height="44" Background="Transparent" Padding="14,0">
+            <TextBlock
+                VerticalAlignment="Center"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="{infra:Localize Key=App_Name}" />
+        </Grid>
+
+        <NavigationView
+            x:Name="NavigationRoot"
+            Grid.Row="1"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+            PaneDisplayMode="LeftCompact"
+            OpenPaneLength="220"
+            SelectionChanged="OnNavigationSelectionChanged">
+
+            <NavigationView.MenuItems>
+                <NavigationViewItem
+                    x:Name="VaultNavItem"
+                    Content="{infra:Localize Key=Nav_Vault}"
+                    Tag="vault">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8F1;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    Content="{infra:Localize Key=Nav_Generator}"
+                    Tag="generator">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE9A9;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    Content="{infra:Localize Key=Nav_Health}"
+                    Tag="health">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xEA18;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    Content="{infra:Localize Key=Nav_Share}"
+                    Tag="share">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE72D;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    Content="{infra:Localize Key=Nav_Lan}"
+                    Tag="lan">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE839;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    Content="{infra:Localize Key=Nav_Trash}"
+                    Tag="trash">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE74D;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    Content="{infra:Localize Key=Nav_Settings}"
+                    Tag="settings">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <NavigationView.PaneFooter>
+                <StackPanel Padding="4,0,4,12" Spacing="6">
+                    <InfoBadge
+                        HorizontalAlignment="Center"
+                        Value="{Binding ClipboardSecondsRemaining, Mode=OneWay}"
+                        Visibility="{Binding IsClipboardCountdownVisible, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                    <Button
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding LockCommand}"
+                        ToolTipService.ToolTip="{infra:Localize Key=Shell_LockTooltip}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontSize="14" Glyph="&#xE72E;" />
+                            <TextBlock Text="{infra:Localize Key=Shell_Lock}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </NavigationView.PaneFooter>
+
+            <Frame x:Name="ContentFrame" Padding="0" />
+
+        </NavigationView>
+    </Grid>
+</Window>

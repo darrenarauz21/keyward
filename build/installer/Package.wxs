@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <!--
+    Per-user installation. Keyward only ever touches the current user's profile,
+    so the installer never needs elevation and the vault of one user is never
+    visible to another.
+
+    The UpgradeCode below is frozen across the Keyward rename. That GUID, not the
+    product name, is what Windows matches on: keeping it lets an existing KeyLocker
+    install upgrade in place. A new GUID would leave both products side by side.
+  -->
+  <Package
+      Name="Keyward"
+      Manufacturer="Keyward"
+      Version="$(var.ProductVersion)"
+      UpgradeCode="8E5C1F42-4F1B-4C21-9B7E-2A1D6C3E90B4"
+      Scope="perUser"
+      Compressed="yes"
+      Language="3082"
+      Codepage="1252">
+
+    <SummaryInformation Description="Keyward - gestor de contraseñas local" />
+
+    <MajorUpgrade
+        AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="Ya hay instalada una versión más reciente de Keyward." />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="KeywardIcon" SourceFile="$(var.IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="KeywardIcon" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
+
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="CompanyFolder" Name="Keyward">
+        <Directory Id="INSTALLFOLDER" Name="Keyward" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationShortcutFolder" Name="Keyward" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="Main" Title="Keyward" Level="1">
+      <ComponentGroupRef Id="ApplicationFiles" />
+      <ComponentGroupRef Id="ApplicationShortcuts" />
+    </Feature>
+
+  </Package>
+
+  <Fragment>
+    <!-- Everything produced by the self-contained publish. -->
+    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)\**" />
+    </ComponentGroup>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="ApplicationShortcuts">
+      <Component Id="StartMenuShortcut" Directory="ApplicationShortcutFolder" Guid="*">
+        <Shortcut
+            Id="StartMenuKeyward"
+            Name="Keyward"
+            Description="Gestor de contraseñas local"
+            Target="[INSTALLFOLDER]Keyward.exe"
+            WorkingDirectory="INSTALLFOLDER"
+            Icon="KeywardIcon">
+
+          <!--
+            Must match App.AppUserModelId. Without it the shell groups by executable
+            path and a pinned taskbar entry detaches from the application.
+          -->
+          <ShortcutProperty Key="System.AppUserModel.ID" Value="Keyward.Vault" />
+        </Shortcut>
+
+        <RemoveFolder Id="RemoveShortcutFolder" Directory="ApplicationShortcutFolder" On="uninstall" />
+
+        <RegistryValue
+            Root="HKCU"
+            Key="Software\Keyward\Keyward"
+            Name="installed"
+            Type="integer"
+            Value="1"
+            KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="*">
+        <Shortcut
+            Id="DesktopKeyward"
+            Name="Keyward"
+            Description="Gestor de contraseñas local"
+            Target="[INSTALLFOLDER]Keyward.exe"
+            WorkingDirectory="INSTALLFOLDER"
+            Icon="KeywardIcon">
+          <ShortcutProperty Key="System.AppUserModel.ID" Value="Keyward.Vault" />
+        </Shortcut>
+
+        <RegistryValue
+            Root="HKCU"
+            Key="Software\Keyward\Keyward"
+            Name="desktopShortcut"
+            Type="integer"
+            Value="1"
+            KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+
+</Wix>

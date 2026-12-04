@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Keyward.App.Views.LanPairingDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    PrimaryButtonText="{infra:Localize Key=Lan_Pair_Confirm}"
+    CloseButtonText="{infra:Localize Key=Lan_Pair_Cancel}"
+    DefaultButton="Close"
+    Title="{infra:Localize Key=Lan_Pair_Title}">
+
+    <StackPanel MaxWidth="440" MinWidth="320" Spacing="14">
+
+        <StackPanel Spacing="2">
+            <TextBlock
+                x:Name="PeerNameText"
+                Style="{StaticResource BodyStrongTextBlockStyle}"
+                TextWrapping="Wrap" />
+            <TextBlock
+                x:Name="PeerAddressText"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+        </StackPanel>
+
+        <TextBlock
+            TextWrapping="Wrap"
+            Style="{StaticResource BodyTextBlockStyle}"
+            Text="{infra:Localize Key=Lan_Pair_Instructions}" />
+
+        <!-- The digits, large. Both machines must be showing exactly these. -->
+        <Border
+            Padding="18"
+            Background="{ThemeResource SurfaceMutedBrush}"
+            CornerRadius="{StaticResource CardCornerRadius}">
+            <TextBlock
+                x:Name="CodeText"
+                HorizontalAlignment="Center"
+                TextAlignment="Center"
+                IsTextSelectionEnabled="True"
+                FontFamily="Consolas"
+                FontSize="30"
+                CharacterSpacing="80" />
+        </Border>
+
+        <InfoBar
+            IsOpen="True"
+            IsClosable="False"
+            Severity="Warning"
+            Message="{infra:Localize Key=Lan_Pair_Warning}" />
+
+        <TextBox
+            x:Name="NameBox"
+            Header="{infra:Localize Key=Lan_Pair_Name}"
+            MaxLength="60"
+            TextChanged="OnNameChanged" />
+
+        <CheckBox
+            x:Name="MatchCheckBox"
+            Checked="OnFormChanged"
+            Unchecked="OnFormChanged"
+            Content="{infra:Localize Key=Lan_Pair_Checkbox}" />
+
+    </StackPanel>
+</ContentDialog>

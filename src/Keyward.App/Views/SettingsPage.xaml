@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Keyward.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Transitions>
+        <TransitionCollection>
+            <EntranceThemeTransition FromVerticalOffset="24" />
+        </TransitionCollection>
+    </Page.Transitions>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="{StaticResource PagePadding}" MaxWidth="820" HorizontalAlignment="Left" Spacing="18">
+
+            <StackPanel>
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="{infra:Localize Key=Settings_Title}" />
+                <TextBlock Style="{StaticResource PageSubtitleStyle}" Text="{infra:Localize Key=Settings_Subtitle}" />
+            </StackPanel>
+
+            <!-- Security -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{infra:Localize Key=Settings_Section_Security}" />
+
+                    <NumberBox
+                        Header="{infra:Localize Key=Settings_AutoLock}"
+                        Description="{infra:Localize Key=Settings_AutoLock_Description}"
+                        Minimum="0"
+                        Maximum="240"
+                        SpinButtonPlacementMode="Inline"
+                        Value="{x:Bind ViewModel.AutoLockMinutes, Mode=TwoWay}" />
+
+                    <NumberBox
+                        Header="{infra:Localize Key=Settings_ClipboardClear}"
+                        Description="{infra:Localize Key=Settings_ClipboardClear_Description}"
+                        Minimum="0"
+                        Maximum="300"
+                        SpinButtonPlacementMode="Inline"
+                        Value="{x:Bind ViewModel.ClipboardClearSeconds, Mode=TwoWay}" />
+
+                    <NumberBox
+                        Header="{infra:Localize Key=Settings_PasswordAge}"
+                        Minimum="30"
+                        Maximum="3650"
+                        SpinButtonPlacementMode="Inline"
+                        Value="{x:Bind ViewModel.PasswordAgeWarningDays, Mode=TwoWay}" />
+
+                    <ToggleSwitch
+                        Header="{infra:Localize Key=Settings_LockOnSessionLock}"
+                        IsOn="{x:Bind ViewModel.LockOnSessionLock, Mode=TwoWay}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Appearance -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{infra:Localize Key=Settings_Section_Appearance}" />
+
+                    <ComboBox
+                        x:Name="ThemeSelector"
+                        Header="{infra:Localize Key=Settings_Theme}"
+                        HorizontalAlignment="Stretch"
+                        SelectionChanged="OnThemeSelectionChanged">
+                        <ComboBoxItem Content="{infra:Localize Key=Settings_Theme_Default}" />
+                        <ComboBoxItem Content="{infra:Localize Key=Settings_Theme_Light}" />
+                        <ComboBoxItem Content="{infra:Localize Key=Settings_Theme_Dark}" />
+                    </ComboBox>
+
+                    <ComboBox
+                        x:Name="LanguageSelector"
+                        Header="{infra:Localize Key=Settings_Language}"
+                        HorizontalAlignment="Stretch"
+                        SelectionChanged="OnLanguageSelectionChanged">
+                        <ComboBoxItem Content="{infra:Localize Key=Settings_Language_System}" />
+                        <ComboBoxItem Content="English" />
+                        <ComboBoxItem Content="Español" />
+                    </ComboBox>
+
+                    <ToggleSwitch
+                        Header="{infra:Localize Key=Settings_Animations}"
+                        IsOn="{x:Bind ViewModel.EnableAnimations, Mode=TwoWay}" />
+
+                    <InfoBar
+                        IsOpen="{x:Bind ViewModel.RequiresRestart, Mode=OneWay}"
+                        IsClosable="False"
+                        Severity="Informational"
+                        Message="{infra:Localize Key=Settings_RestartRequired}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Import and export -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{infra:Localize Key=Settings_Section_Backup}" />
+
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{infra:Localize Key=Settings_Backup_Description}" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Click="OnExportClicked">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xEDE1;" />
+                                <TextBlock Text="{infra:Localize Key=Settings_Export}" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Click="OnImportClicked">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE8B5;" />
+                                <TextBlock Text="{infra:Localize Key=Settings_Import}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        Text="{infra:Localize Key=Settings_Backup_Warning}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Recovery codes -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{infra:Localize Key=Settings_Section_Recovery}" />
+
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{infra:Localize Key=Settings_Recovery_Description}" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <InfoBadge Value="{x:Bind ViewModel.RemainingRecoveryCodes, Mode=OneWay}" VerticalAlignment="Center" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="{infra:Localize Key=Settings_Recovery_Remaining}" />
+                    </StackPanel>
+
+                    <Button
+                        Command="{x:Bind ViewModel.RegenerateRecoveryCodesCommand}"
+                        Content="{infra:Localize Key=Settings_Recovery_Regenerate}" />
+                </StackPanel>
+            </Border>
+
+            <!-- About -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="10">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{infra:Localize Key=Settings_Section_About}" />
+
+                    <StackPanel Spacing="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Settings_Version}" />
+                        <TextBlock
+                            IsTextSelectionEnabled="True"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.AppVersion}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Settings_Developer}" />
+                        <TextBlock
+                            IsTextSelectionEnabled="True"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.Developer}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Settings_DatabaseLocation}" />
+                        <TextBlock
+                            IsTextSelectionEnabled="True"
+                            TextWrapping="Wrap"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.DatabaseLocation}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Settings_BackupsLocation}" />
+                        <TextBlock
+                            IsTextSelectionEnabled="True"
+                            TextWrapping="Wrap"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.BackupsLocation}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button
+                    Style="{StaticResource AccentButtonStyle}"
+                    Command="{x:Bind ViewModel.SaveCommand}"
+                    Content="{infra:Localize Key=Common_Save}" />
+            </StackPanel>
+
+            <InfoBar
+                IsOpen="{x:Bind ViewModel.StatusMessage, Mode=OneWay, Converter={StaticResource StringToBool}}"
+                IsClosable="True"
+                Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" />
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

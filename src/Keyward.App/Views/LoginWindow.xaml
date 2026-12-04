@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Keyward.App.Views.LoginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid x:Name="RootGrid" Background="{ThemeResource LayerFillColorDefaultBrush}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="AppTitleBar" Height="40" Background="Transparent" />
+
+        <!--
+            The gutter lives on the inner Grid, not on the ScrollViewer: padding there
+            is applied to the clip but not to the slot the content is arranged in, so a
+            width-capped panel ends up flush against the right edge and cut off.
+            Centring is stated outright rather than left to Stretch under a MaxWidth.
+        -->
+        <ScrollViewer
+            Grid.Row="1"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Disabled"
+            HorizontalScrollMode="Disabled">
+            <Grid Padding="24,0,24,24">
+                <StackPanel
+                    MaxWidth="440"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="18">
+
+                    <StackPanel.Transitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition FromVerticalOffset="36" />
+                        </TransitionCollection>
+                    </StackPanel.Transitions>
+
+                    <Border
+                        Width="76"
+                        Height="76"
+                        HorizontalAlignment="Center"
+                        CornerRadius="38"
+                        Background="{ThemeResource AccentSoftBrush}">
+                        <FontIcon
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            Glyph="&#xE72E;"
+                            FontSize="32"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                    </Border>
+
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource TitleTextBlockStyle}"
+                        Text="{infra:Localize Key=App_Name}" />
+
+                    <TextBlock
+                        x:Name="SubtitleText"
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                    <!-- Detecting the available methods. -->
+                    <ProgressRing
+                        IsActive="True"
+                        HorizontalAlignment="Center"
+                        Visibility="{Binding IsLoadingStep, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                    <!-- First run: choose how the vault is protected. -->
+                    <Border
+                        Style="{StaticResource CardBorderStyle}"
+                        Visibility="{Binding IsChooseMethodStep, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Spacing="14">
+                            <TextBlock
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                Text="{infra:Localize Key=Login_ChooseMethod}" />
+
+                            <RadioButtons x:Name="MethodSelector" SelectionChanged="OnMethodSelectionChanged">
+                                <RadioButton
+                                    x:Name="WindowsPasswordOption"
+                                    IsEnabled="{Binding IsWindowsPasswordAvailable, Mode=OneWay}"
+                                    Content="{infra:Localize Key=Method_WindowsPassword}" />
+                                <RadioButton
+                                    x:Name="WindowsHelloOption"
+                                    IsEnabled="{Binding IsWindowsHelloAvailable, Mode=OneWay}"
+                                    Content="{infra:Localize Key=Method_WindowsHello}" />
+                                <RadioButton
+                                    x:Name="ApplicationPinOption"
+                                    Content="{infra:Localize Key=Method_ApplicationPin}" />
+                            </RadioButtons>
+
+                            <TextBlock
+                                TextWrapping="Wrap"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{Binding MethodDescription, Mode=OneWay}" />
+
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Command="{Binding ContinueSetupCommand}"
+                                Content="{infra:Localize Key=Common_Continue}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- First run: enrol the chosen method. -->
+                    <Border
+                        Style="{StaticResource CardBorderStyle}"
+                        Visibility="{Binding IsEnrollStep, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Spacing="14">
+                            <TextBlock
+                                TextWrapping="Wrap"
+                                Style="{StaticResource BodyTextBlockStyle}"
+                                Text="{Binding MethodDescription, Mode=OneWay}" />
+
+                            <StackPanel
+                                Spacing="10"
+                                Visibility="{Binding RequiresTypedSecret, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                <PasswordBox
+                                    x:Name="EnrollSecretBox"
+                                    Header="{Binding SecretLabel, Mode=OneWay}"
+                                    PasswordChanged="OnEnrollSecretChanged" />
+                                <PasswordBox
+                                    x:Name="EnrollConfirmBox"
+                                    Header="{infra:Localize Key=Login_ConfirmSecret}"
+                                    PasswordChanged="OnEnrollConfirmChanged" />
+                            </StackPanel>
+
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Command="{Binding CreateVaultCommand}"
+                                IsEnabled="{Binding IsBusy, Mode=OneWay, Converter={StaticResource InverseBool}}"
+                                Content="{infra:Localize Key=Login_CreateVault}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Unlocking an existing vault, and re-sealing after a credential change. -->
+                    <Border
+                        Style="{StaticResource CardBorderStyle}"
+                        Visibility="{Binding IsUnlockStep, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Spacing="14">
+                            <StackPanel Spacing="4">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Login_Account}" />
+                                <TextBlock
+                                    Text="{Binding AccountName}"
+                                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+
+                            <PasswordBox
+                                x:Name="SecretBox"
+                                Header="{Binding SecretLabel, Mode=OneWay}"
+                                PasswordChanged="OnSecretChanged"
+                                KeyDown="OnSecretKeyDown"
+                                Visibility="{Binding IsSecretVisible, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                            <TextBlock
+                                TextWrapping="Wrap"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{infra:Localize Key=Login_HelloHint}"
+                                Visibility="{Binding IsHelloPromptVisible, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Command="{Binding UnlockCommand}"
+                                IsEnabled="{Binding IsBusy, Mode=OneWay, Converter={StaticResource InverseBool}}"
+                                Content="{infra:Localize Key=Login_UnlockButton}" />
+
+                            <HyperlinkButton
+                                HorizontalAlignment="Center"
+                                Command="{Binding StartRecoveryCommand}"
+                                Content="{infra:Localize Key=Login_UseRecoveryCode}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- The Windows secret changed: re-seal with the old and the new one. -->
+                    <Border
+                        Style="{StaticResource CardBorderStyle}"
+                        Visibility="{Binding IsRotateStep, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Spacing="14">
+                            <TextBlock
+                                TextWrapping="Wrap"
+                                Style="{StaticResource BodyTextBlockStyle}"
+                                Text="{infra:Localize Key=Login_RotateExplanation}" />
+
+                            <PasswordBox
+                                x:Name="PreviousSecretBox"
+                                Header="{infra:Localize Key=Login_PreviousSecret}"
+                                PasswordChanged="OnPreviousSecretChanged" />
+
+                            <PasswordBox
+                                x:Name="RotateSecretBox"
+                                Header="{Binding SecretLabel, Mode=OneWay}"
+                                PasswordChanged="OnRotateSecretChanged" />
+
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Command="{Binding RotateCommand}"
+                                IsEnabled="{Binding IsBusy, Mode=OneWay, Converter={StaticResource InverseBool}}"
+                                Content="{infra:Localize Key=Login_Reseal}" />
+
+                            <HyperlinkButton
+                                HorizontalAlignment="Center"
+                                Command="{Binding StartRecoveryCommand}"
+                                Content="{infra:Localize Key=Login_UseRecoveryCode}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Recovery: open with a one-time code and set a new credential. -->
+                    <Border
+                        Style="{StaticResource CardBorderStyle}"
+                        Visibility="{Binding IsRecoverStep, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Spacing="14">
+                            <TextBlock
+                                TextWrapping="Wrap"
+                                Style="{StaticResource BodyTextBlockStyle}"
+                                Text="{infra:Localize Key=Login_RecoveryExplanation}" />
+
+                            <TextBox
+                                Header="{infra:Localize Key=Login_RecoveryCode}"
+                                PlaceholderText="XXXXX-XXXXX-XXXXX"
+                                MaxLength="32"
+                                FontFamily="Consolas"
+                                Text="{Binding RecoveryCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <StackPanel
+                                Spacing="10"
+                                Visibility="{Binding RequiresTypedSecret, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                <PasswordBox
+                                    x:Name="RecoverSecretBox"
+                                    Header="{Binding SecretLabel, Mode=OneWay}"
+                                    PasswordChanged="OnRecoverSecretChanged" />
+                                <PasswordBox
+                                    x:Name="RecoverConfirmBox"
+                                    Header="{infra:Localize Key=Login_ConfirmSecret}"
+                                    PasswordChanged="OnRecoverConfirmChanged" />
+                            </StackPanel>
+
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Command="{Binding CompleteRecoveryCommand}"
+                                IsEnabled="{Binding IsBusy, Mode=OneWay, Converter={StaticResource InverseBool}}"
+                                Content="{infra:Localize Key=Login_Recover}" />
+
+                            <HyperlinkButton
+                                HorizontalAlignment="Center"
+                                Command="{Binding CancelRecoveryCommand}"
+                                Content="{infra:Localize Key=Common_Cancel}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- The generated codes, shown exactly once. -->
+                    <Border
+                        Style="{StaticResource CardBorderStyle}"
+                        Visibility="{Binding IsRecoveryCodesStep, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Spacing="14">
+                            <TextBlock
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                Text="{infra:Localize Key=Recovery_Title}" />
+
+                            <InfoBar
+                                IsOpen="True"
+                                IsClosable="False"
+                                Severity="Warning"
+                                Message="{infra:Localize Key=Recovery_Warning}" />
+
+                            <ItemsControl ItemsSource="{Binding RecoveryCodes}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            FontFamily="Consolas"
+                                            FontSize="16"
+                                            Margin="0,3"
+                                            IsTextSelectionEnabled="True"
+                                            Text="{Binding}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Click="OnCopyRecoveryCodes" Content="{infra:Localize Key=Common_Copy}" />
+                                <Button Click="OnSaveRecoveryCodes" Content="{infra:Localize Key=Recovery_SaveToFile}" />
+                            </StackPanel>
+
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Command="{Binding AcknowledgeRecoveryCodesCommand}"
+                                Content="{infra:Localize Key=Recovery_Acknowledge}" />
+                        </StackPanel>
+                    </Border>
+
+                    <InfoBar
+                        IsOpen="{Binding HasError, Mode=OneWay}"
+                        IsClosable="False"
+                        Severity="Error"
+                        Message="{Binding StatusMessage, Mode=OneWay}" />
+
+                    <ProgressBar
+                        IsIndeterminate="True"
+                        Visibility="{Binding IsBusy, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        Text="{infra:Localize Key=Login_Footnote}" />
+
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>

@@ -1,0 +1,59 @@
+<Project>
+
+  <!--
+    Shared build configuration for every project in the solution.
+    Version numbers are centralised here so the build script and the
+    installer can read a single source of truth.
+  -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningsAsErrors>CS8600;CS8602;CS8603;CS8618;CS8625</WarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NeutralLanguage>en-US</NeutralLanguage>
+
+    <!--
+      Symbols live inside the assembly. A separate .pdb is a second file the
+      compiler must reopen on every build, and any process that maps it (a
+      leftover test host, an indexer, a debugger) fails the next build with
+      CS2012 on a file nothing appears to be using.
+    -->
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Product">
+    <Product>Keyward</Product>
+    <Company>Keyward</Company>
+    <Authors>Darren Arauz</Authors>
+    <VersionPrefix>1.6.0</VersionPrefix>
+    <AssemblyVersion>$(VersionPrefix).0</AssemblyVersion>
+    <FileVersion>$(VersionPrefix).0</FileVersion>
+    <Copyright>Copyright (c) 2026 Darren Arauz</Copyright>
+  </PropertyGroup>
+
+  <!--
+    Authors only reaches NuGet package metadata, so the same value is stamped into
+    the assembly as well. The Settings "About" card reads it back at run time,
+    which keeps the developer name defined in exactly one place.
+  -->
+  <ItemGroup>
+    <AssemblyMetadata Include="Developer" Value="$(Authors)" />
+  </ItemGroup>
+
+  <PropertyGroup Label="Dependencies">
+    <!-- Single knob for the Windows App SDK. Override with:
+         dotnet build -p:WindowsAppSdkVersion=2.4.0 -->
+    <WindowsAppSdkVersion Condition="'$(WindowsAppSdkVersion)' == ''">2.4.0</WindowsAppSdkVersion>
+    <MicrosoftDataSqliteVersion Condition="'$(MicrosoftDataSqliteVersion)' == ''">10.0.0</MicrosoftDataSqliteVersion>
+    <CommunityToolkitMvvmVersion Condition="'$(CommunityToolkitMvvmVersion)' == ''">8.4.0</CommunityToolkitMvvmVersion>
+    <MicrosoftExtensionsVersion Condition="'$(MicrosoftExtensionsVersion)' == ''">10.0.0</MicrosoftExtensionsVersion>
+    <ProtectedDataVersion Condition="'$(ProtectedDataVersion)' == ''">10.0.0</ProtectedDataVersion>
+    <!-- Overrides the 2.1.11 that Microsoft.Data.Sqlite pulls in (advisory GHSA-2m69-gcr7-jv3q). -->
+    <SqlitePclRawVersion Condition="'$(SqlitePclRawVersion)' == ''">3.0.5</SqlitePclRawVersion>
+  </PropertyGroup>
+
+</Project>

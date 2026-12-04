@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Keyward.App.Views.FolderManagerDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:vm="using:Keyward.App.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    CloseButtonText="{infra:Localize Key=Common_Close}"
+    DefaultButton="Close"
+    Title="{infra:Localize Key=Folders_Title}">
+
+    <StackPanel MaxWidth="460" MinWidth="300" Spacing="14">
+
+        <TextBlock
+            TextWrapping="Wrap"
+            Style="{StaticResource CaptionTextBlockStyle}"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Text="{infra:Localize Key=Folders_Description}" />
+
+        <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox
+                MaxLength="60"
+                PlaceholderText="{infra:Localize Key=Folders_NewPlaceholder}"
+                Text="{x:Bind ViewModel.NewFolderName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+            <Button
+                Grid.Column="1"
+                Style="{StaticResource AccentButtonStyle}"
+                Command="{x:Bind ViewModel.CreateCommand}">
+                <FontIcon FontSize="14" Glyph="&#xE710;" />
+            </Button>
+        </Grid>
+
+        <ListView
+            MaxHeight="280"
+            SelectionMode="None"
+            ItemsSource="{x:Bind ViewModel.Folders}">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:FolderRow">
+                    <Grid Padding="0,6" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Renaming commits when the field loses focus. -->
+                        <TextBox
+                            MaxLength="60"
+                            LostFocus="OnFolderNameLostFocus"
+                            Text="{x:Bind Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <Button
+                            Grid.Column="1"
+                            Click="OnDeleteFolderClick"
+                            ToolTipService.ToolTip="{infra:Localize Key=Folders_Delete}">
+                            <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                        </Button>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <TextBlock
+            TextWrapping="Wrap"
+            Style="{StaticResource CaptionTextBlockStyle}"
+            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+            Visibility="{x:Bind ViewModel.HasFolders, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
+            Text="{infra:Localize Key=Folders_Empty}" />
+
+        <InfoBar
+            IsOpen="{x:Bind ViewModel.StatusMessage, Mode=OneWay, Converter={StaticResource StringToBool}}"
+            IsClosable="False"
+            Severity="Informational"
+            Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" />
+
+    </StackPanel>
+</ContentDialog>

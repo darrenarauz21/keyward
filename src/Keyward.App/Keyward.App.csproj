@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <RootNamespace>Keyward.App</RootNamespace>
+    <AssemblyName>Keyward</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Keyward.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+
+    <!-- Unpackaged desktop app: no MSIX identity, runtime carried by the installer. -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+
+    <!-- PublishSingleFile is opt-in: see build/build.ps1 -SingleFile. -->
+    <PublishSingleFile Condition="'$(PublishSingleFile)' == ''">false</PublishSingleFile>
+    <IncludeAllContentForSelfExtract Condition="'$(PublishSingleFile)' == 'true'">true</IncludeAllContentForSelfExtract>
+
+    <!--
+      Ahead-of-time compilation is opt-in. crossgen2 has to walk the whole
+      self-contained Windows App SDK graph and needs several GB; on a constrained
+      machine it fails with OutOfMemoryException. It only affects cold start, so it
+      is not worth losing the build over. Enable with build.ps1 -ReadyToRun.
+    -->
+    <PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">false</PublishReadyToRun>
+    <PublishReadyToRunCrossgen2ExtraArgs Condition="'$(PublishReadyToRun)' == 'true'">--parallelism:1</PublishReadyToRunCrossgen2ExtraArgs>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <!-- MVVMTK0045 only applies to AOT publishing, which this app does not use. -->
+    <NoWarn>$(NoWarn);MVVMTK0045</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="$(WindowsAppSdkVersion)" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="$(CommunityToolkitMvvmVersion)" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Keyward.Core\Keyward.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    Strings\**\*.resw are picked up as PRIResource by the SDK's default globs, and
+    the application icon is embedded through ApplicationIcon, so neither needs an
+    explicit item group here.
+  -->
+
+</Project>

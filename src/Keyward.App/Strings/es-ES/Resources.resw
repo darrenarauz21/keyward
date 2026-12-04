@@ -1,0 +1,1056 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Error_Title" xml:space="preserve">
+    <value>Algo salió mal</value>
+  </data>
+  <data name="App_Error_Unexpected" xml:space="preserve">
+    <value>No se pudo completar la acción. El detalle queda en el archivo de diagnóstico.</value>
+  </data>
+  <data name="App_Name" xml:space="preserve">
+    <value>Keyward</value>
+  </data>
+  <data name="Backup_ConfirmPassphrase" xml:space="preserve">
+    <value>Confirmar frase de paso</value>
+  </data>
+  <data name="Backup_Error_Mismatch" xml:space="preserve">
+    <value>Las dos frases de paso no coinciden.</value>
+  </data>
+  <data name="Backup_Error_TooShort" xml:space="preserve">
+    <value>La frase de paso debe tener al menos 12 caracteres.</value>
+  </data>
+  <data name="Backup_ExportExplanation" xml:space="preserve">
+    <value>Elige una frase de paso de al menos 12 caracteres. Es la única forma de abrir el archivo y no se puede recuperar.</value>
+  </data>
+  <data name="Backup_ExportTitle" xml:space="preserve">
+    <value>Exportar bóveda</value>
+  </data>
+  <data name="Backup_FileType" xml:space="preserve">
+    <value>Archivo de Keyward</value>
+  </data>
+  <data name="Backup_ImportExplanation" xml:space="preserve">
+    <value>Introduce la frase de paso usada al crear el archivo.</value>
+  </data>
+  <data name="Backup_ImportTitle" xml:space="preserve">
+    <value>Importar archivo</value>
+  </data>
+  <data name="Backup_Passphrase" xml:space="preserve">
+    <value>Frase de paso</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Common_Continue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Common_Reveal" xml:space="preserve">
+    <value>Mostrar u ocultar</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Editor_CustomField_Add" xml:space="preserve">
+    <value>Añadir campo</value>
+  </data>
+  <data name="Editor_CustomField_Name" xml:space="preserve">
+    <value>Nombre del campo</value>
+  </data>
+  <data name="Editor_CustomField_Protected" xml:space="preserve">
+    <value>Tratar este valor como secreto</value>
+  </data>
+  <data name="Editor_CustomField_Remove" xml:space="preserve">
+    <value>Quitar campo</value>
+  </data>
+  <data name="Editor_CustomField_Value" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Editor_CustomFields" xml:space="preserve">
+    <value>Campos personalizados</value>
+  </data>
+  <data name="Editor_Error_CustomFieldName" xml:space="preserve">
+    <value>Pon nombre a cada campo personalizado, o borra su valor.</value>
+  </data>
+  <data name="Editor_Folder" xml:space="preserve">
+    <value>Carpeta</value>
+  </data>
+  <data name="Editor_Folder_None" xml:space="preserve">
+    <value>Sin carpeta</value>
+  </data>
+  <data name="Editor_Error_InvalidTotp" xml:space="preserve">
+    <value>El segundo factor no es una semilla Base32 ni una dirección otpauth:// válida.</value>
+  </data>
+  <data name="Editor_Error_InvalidUrl" xml:space="preserve">
+    <value>Esa dirección no es válida. Sirve un host, una IP con puerto opcional o una URL completa.</value>
+  </data>
+  <data name="Editor_Error_TitleRequired" xml:space="preserve">
+    <value>Asigna un nombre a la entrada.</value>
+  </data>
+  <data name="Editor_Error_TooLong" xml:space="preserve">
+    <value>Uno de los campos supera la longitud máxima.</value>
+  </data>
+  <data name="Editor_Generate" xml:space="preserve">
+    <value>Generar una contraseña</value>
+  </data>
+  <data name="Editor_Title_Edit" xml:space="preserve">
+    <value>Editar entrada</value>
+  </data>
+  <data name="Editor_Title_New" xml:space="preserve">
+    <value>Nueva entrada</value>
+  </data>
+  <data name="Editor_TotpHint" xml:space="preserve">
+    <value>Opcional. Pega la dirección otpauth:// que hay detrás del código QR, o la semilla Base32 que muestre el servicio.</value>
+  </data>
+  <data name="Field_Notes" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="Field_Title" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Field_Totp" xml:space="preserve">
+    <value>Segundo factor</value>
+  </data>
+  <data name="Field_Url" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Usuario</value>
+  </data>
+  <data name="Folders_Delete" xml:space="preserve">
+    <value>Eliminar carpeta</value>
+  </data>
+  <data name="Folders_Description" xml:space="preserve">
+    <value>Eliminar una carpeta conserva sus entradas. Simplemente vuelven a quedarse sin carpeta.</value>
+  </data>
+  <data name="Folders_Empty" xml:space="preserve">
+    <value>Todavía no hay carpetas.</value>
+  </data>
+  <data name="Folders_Error_TooLong" xml:space="preserve">
+    <value>El nombre es demasiado largo.</value>
+  </data>
+  <data name="Folders_Manage" xml:space="preserve">
+    <value>Gestionar carpetas</value>
+  </data>
+  <data name="Folders_NewPlaceholder" xml:space="preserve">
+    <value>Nombre de la carpeta nueva</value>
+  </data>
+  <data name="Folders_Status_Created" xml:space="preserve">
+    <value>Carpeta «{0}» creada.</value>
+  </data>
+  <data name="Folders_Status_Deleted" xml:space="preserve">
+    <value>Carpeta «{0}» eliminada.</value>
+  </data>
+  <data name="Folders_Status_Renamed" xml:space="preserve">
+    <value>Carpeta renombrada a «{0}».</value>
+  </data>
+  <data name="Folders_Title" xml:space="preserve">
+    <value>Carpetas</value>
+  </data>
+  <data name="Generator_AppendNumber" xml:space="preserve">
+    <value>Añadir un número</value>
+  </data>
+  <data name="Generator_Capitalize" xml:space="preserve">
+    <value>Capitalizar cada palabra</value>
+  </data>
+  <data name="Generator_Digits" xml:space="preserve">
+    <value>Dígitos</value>
+  </data>
+  <data name="Generator_Error_NoCharacterSet" xml:space="preserve">
+    <value>Activa al menos un conjunto de caracteres.</value>
+  </data>
+  <data name="Generator_ExcludeAmbiguous" xml:space="preserve">
+    <value>Evitar caracteres parecidos</value>
+  </data>
+  <data name="Generator_Length" xml:space="preserve">
+    <value>Longitud</value>
+  </data>
+  <data name="Generator_Lowercase" xml:space="preserve">
+    <value>Minúsculas</value>
+  </data>
+  <data name="Generator_Regenerate" xml:space="preserve">
+    <value>Generar de nuevo</value>
+  </data>
+  <data name="Generator_SaveDefaults" xml:space="preserve">
+    <value>Guardar como predeterminado</value>
+  </data>
+  <data name="Generator_Status_Copied" xml:space="preserve">
+    <value>Copiado. El portapapeles se limpia en {0} s.</value>
+  </data>
+  <data name="Generator_Status_DefaultsSaved" xml:space="preserve">
+    <value>Preferencias guardadas.</value>
+  </data>
+  <data name="Generator_Subtitle" xml:space="preserve">
+    <value>Crea contraseñas y frases de paso con una fuente aleatoria criptográficamente segura.</value>
+  </data>
+  <data name="Generator_Symbols" xml:space="preserve">
+    <value>Símbolos</value>
+  </data>
+  <data name="Generator_Title" xml:space="preserve">
+    <value>Generador</value>
+  </data>
+  <data name="Generator_Uppercase" xml:space="preserve">
+    <value>Mayúsculas</value>
+  </data>
+  <data name="Generator_UsePassphrase" xml:space="preserve">
+    <value>Modo frase de paso</value>
+  </data>
+  <data name="Generator_WordCount" xml:space="preserve">
+    <value>Número de palabras</value>
+  </data>
+  <data name="Health_Issue_MissingPassword" xml:space="preserve">
+    <value>La entrada no tiene contraseña.</value>
+  </data>
+  <data name="Health_Issue_ReusedPassword" xml:space="preserve">
+    <value>La contraseña se usa en más de una entrada.</value>
+  </data>
+  <data name="Health_Issue_StalePassword" xml:space="preserve">
+    <value>La contraseña no ha cambiado en mucho tiempo.</value>
+  </data>
+  <data name="Health_Issue_WeakPassword" xml:space="preserve">
+    <value>La contraseña es fácil de adivinar.</value>
+  </data>
+  <data name="Health_NoIssues" xml:space="preserve">
+    <value>No se encontraron problemas.</value>
+  </data>
+  <data name="Health_Reused" xml:space="preserve">
+    <value>Repetidas</value>
+  </data>
+  <data name="Health_Score" xml:space="preserve">
+    <value>Puntuación</value>
+  </data>
+  <data name="Health_Stale" xml:space="preserve">
+    <value>Antiguas</value>
+  </data>
+  <data name="Health_Subtitle" xml:space="preserve">
+    <value>Contraseñas débiles, repetidas, ausentes o antiguas en tu bóveda.</value>
+  </data>
+  <data name="Health_Title" xml:space="preserve">
+    <value>Salud de la bóveda</value>
+  </data>
+  <data name="Health_Weak" xml:space="preserve">
+    <value>Débiles</value>
+  </data>
+  <data name="Login_Account" xml:space="preserve">
+    <value>Cuenta de Windows</value>
+  </data>
+  <data name="Login_ChooseMethod" xml:space="preserve">
+    <value>¿Cómo quieres proteger la bóveda?</value>
+  </data>
+  <data name="Login_ConfirmSecret" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="Login_CreateVault" xml:space="preserve">
+    <value>Crear bóveda</value>
+  </data>
+  <data name="Login_Error_AccountUnavailable" xml:space="preserve">
+    <value>La cuenta de Windows no puede iniciar sesión en este momento.</value>
+  </data>
+  <data name="Login_Error_Cancelled" xml:space="preserve">
+    <value>Se canceló la verificación.</value>
+  </data>
+  <data name="Login_Error_Corrupted" xml:space="preserve">
+    <value>La bóveda no superó la verificación de integridad.</value>
+  </data>
+  <data name="Login_Error_ForeignVault" xml:space="preserve">
+    <value>Esta bóveda pertenece a otra cuenta de Windows.</value>
+  </data>
+  <data name="Login_Error_InvalidRecoveryCode" xml:space="preserve">
+    <value>Ningún código de recuperación sin usar coincide con lo introducido.</value>
+  </data>
+  <data name="Login_Error_InvalidSecret" xml:space="preserve">
+    <value>Esa contraseña o PIN no es correcto.</value>
+  </data>
+  <data name="Login_Error_MethodUnavailable" xml:space="preserve">
+    <value>Este método no está disponible en este equipo.</value>
+  </data>
+  <data name="Login_Error_RotationRequired" xml:space="preserve">
+    <value>La bóveda se selló con una credencial anterior.</value>
+  </data>
+  <data name="Login_Error_SecretMismatch" xml:space="preserve">
+    <value>Los dos valores no coinciden.</value>
+  </data>
+  <data name="Login_Error_Unexpected" xml:space="preserve">
+    <value>No se pudo abrir la bóveda.</value>
+  </data>
+  <data name="Login_Error_WeakPin" xml:space="preserve">
+    <value>Elige un PIN de al menos 6 caracteres que no sea repetido ni consecutivo.</value>
+  </data>
+  <data name="Login_Footnote" xml:space="preserve">
+    <value>Todo permanece en este equipo. No se envía nada a Internet.</value>
+  </data>
+  <data name="Login_HelloHint" xml:space="preserve">
+    <value>Windows te pedirá tu PIN, huella o rostro.</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Contraseña de Windows</value>
+  </data>
+  <data name="Login_Pin" xml:space="preserve">
+    <value>PIN</value>
+  </data>
+  <data name="Login_PreviousSecret" xml:space="preserve">
+    <value>Contraseña o PIN anterior</value>
+  </data>
+  <data name="Login_Recover" xml:space="preserve">
+    <value>Recuperar acceso</value>
+  </data>
+  <data name="Login_RecoveryCode" xml:space="preserve">
+    <value>Código de recuperación</value>
+  </data>
+  <data name="Login_RecoveryExplanation" xml:space="preserve">
+    <value>Introduce uno de los códigos generados al crear la bóveda y elige la credencial que usarás a partir de ahora.</value>
+  </data>
+  <data name="Login_Reseal" xml:space="preserve">
+    <value>Volver a sellar la bóveda</value>
+  </data>
+  <data name="Login_RotateExplanation" xml:space="preserve">
+    <value>Tu credencial de Windows cambió. Introduce la anterior y la actual para volver a sellar la clave de la bóveda. Tus entradas no se vuelven a cifrar.</value>
+  </data>
+  <data name="Login_Subtitle" xml:space="preserve">
+    <value>Desbloquea tu bóveda para continuar.</value>
+  </data>
+  <data name="Login_Subtitle_Enroll" xml:space="preserve">
+    <value>Registra la credencial que protegerá la bóveda.</value>
+  </data>
+  <data name="Login_Subtitle_FirstRun" xml:space="preserve">
+    <value>Configura tu bóveda. Toma menos de un minuto.</value>
+  </data>
+  <data name="Login_Subtitle_Recover" xml:space="preserve">
+    <value>Recupera el acceso con un código de un solo uso.</value>
+  </data>
+  <data name="Login_Subtitle_RecoveryCodes" xml:space="preserve">
+    <value>Guarda estos códigos antes de continuar.</value>
+  </data>
+  <data name="Login_Subtitle_Rotate" xml:space="preserve">
+    <value>Tu credencial cambió.</value>
+  </data>
+  <data name="Login_UnlockButton" xml:space="preserve">
+    <value>Desbloquear</value>
+  </data>
+  <data name="Login_UseRecoveryCode" xml:space="preserve">
+    <value>Usar un código de recuperación</value>
+  </data>
+  <data name="Method_ApplicationPin" xml:space="preserve">
+    <value>PIN de Keyward</value>
+  </data>
+  <data name="Method_ApplicationPin_Description" xml:space="preserve">
+    <value>Un PIN que solo usa Keyward, para cuentas sin una credencial de Windows utilizable.</value>
+  </data>
+  <data name="Method_WindowsHello" xml:space="preserve">
+    <value>Windows Hello (PIN, huella o rostro)</value>
+  </data>
+  <data name="Method_WindowsHello_Description" xml:space="preserve">
+    <value>Windows Hello firma un desafío con una clave protegida por el hardware de seguridad. Restablecer Hello la invalida, así que conserva tus códigos de recuperación.</value>
+  </data>
+  <data name="Method_WindowsPassword" xml:space="preserve">
+    <value>Contraseña de Windows</value>
+  </data>
+  <data name="Method_WindowsPassword_Description" xml:space="preserve">
+    <value>La contraseña de tu cuenta protege la clave de la bóveda. No hay nada extra que recordar.</value>
+  </data>
+  <data name="Lan_Device_Paired" xml:space="preserve">
+    <value>Vinculado</value>
+  </data>
+  <data name="Lan_Device_Unpaired" xml:space="preserve">
+    <value>Sin vincular</value>
+  </data>
+  <data name="Lan_Error_Message" xml:space="preserve">
+    <value>Keyward no pudo abrir sus puertos de red. El Firewall de Windows suele preguntar la primera vez; si se le dijo que no, permite Keyward en redes privadas y vuelve.</value>
+  </data>
+  <data name="Lan_Error_Title" xml:space="preserve">
+    <value>La red no está disponible</value>
+  </data>
+  <data name="Lan_Pair" xml:space="preserve">
+    <value>Vincular</value>
+  </data>
+  <data name="Lan_Pair_Cancel" xml:space="preserve">
+    <value>No coinciden</value>
+  </data>
+  <data name="Lan_Pair_Checkbox" xml:space="preserve">
+    <value>El otro equipo muestra exactamente estos dígitos</value>
+  </data>
+  <data name="Lan_Pair_Confirm" xml:space="preserve">
+    <value>Vincular</value>
+  </data>
+  <data name="Lan_Pair_Instructions" xml:space="preserve">
+    <value>Los dos equipos muestran los mismos dígitos. Mira la otra pantalla y comprueba que son idénticos.</value>
+  </data>
+  <data name="Lan_Pair_Name" xml:space="preserve">
+    <value>Nombre para este equipo</value>
+  </data>
+  <data name="Lan_Pair_Title" xml:space="preserve">
+    <value>Vincular equipo</value>
+  </data>
+  <data name="Lan_Pair_Warning" xml:space="preserve">
+    <value>Si los dígitos no coinciden, hay alguien en medio de los dos equipos. No vincules.</value>
+  </data>
+  <data name="Lan_Revoke" xml:space="preserve">
+    <value>Anular vinculación</value>
+  </data>
+  <data name="Lan_Revoke_Confirm" xml:space="preserve">
+    <value>Anular</value>
+  </data>
+  <data name="Lan_Revoke_Message" xml:space="preserve">
+    <value>Ninguno de los dos equipos podrá enviarle nada al otro hasta que volváis a vincular y a comparar los dígitos. Lo que ya se envió se queda donde fue.</value>
+  </data>
+  <data name="Lan_Revoke_Title" xml:space="preserve">
+    <value>¿Anular la vinculación con este equipo?</value>
+  </data>
+  <data name="Lan_Searching" xml:space="preserve">
+    <value>Buscando otros equipos con Keyward en esta red. Ellos también tienen que tener esta pantalla abierta.</value>
+  </data>
+  <data name="Lan_Share" xml:space="preserve">
+    <value>Enviar entradas</value>
+  </data>
+  <data name="Lan_Status_Abandoned" xml:space="preserve">
+    <value>La vinculación no llegó a terminar. No se guardó nada.</value>
+  </data>
+  <data name="Lan_Status_Mismatch" xml:space="preserve">
+    <value>Los dígitos no coincidían. No se vinculó nada.</value>
+  </data>
+  <data name="Lan_Status_Paired" xml:space="preserve">
+    <value>Vinculado con «{0}».</value>
+  </data>
+  <data name="Lan_Status_Received" xml:space="preserve">
+    <value>Llegaron {0} entradas de «{1}».</value>
+  </data>
+  <data name="Lan_Status_Rejected" xml:space="preserve">
+    <value>El otro equipo no aceptó.</value>
+  </data>
+  <data name="Lan_Status_Revoked" xml:space="preserve">
+    <value>«{0}» ya no está vinculado.</value>
+  </data>
+  <data name="Lan_Status_RevokedByPeer" xml:space="preserve">
+    <value>«{0}» anuló la vinculación.</value>
+  </data>
+  <data name="Lan_Status_Sent" xml:space="preserve">
+    <value>{0} entradas enviadas a «{1}».</value>
+  </data>
+  <data name="Lan_Subtitle" xml:space="preserve">
+    <value>Vincula con un compañero de esta red y pásale entradas directamente.</value>
+  </data>
+  <data name="Lan_ThisDevice" xml:space="preserve">
+    <value>Este equipo aparece como</value>
+  </data>
+  <data name="Lan_Title" xml:space="preserve">
+    <value>Red local</value>
+  </data>
+  <data name="Nav_Lan" xml:space="preserve">
+    <value>Red local</value>
+  </data>
+  <data name="Nav_Generator" xml:space="preserve">
+    <value>Generador</value>
+  </data>
+  <data name="Nav_Health" xml:space="preserve">
+    <value>Salud</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Nav_Share" xml:space="preserve">
+    <value>Compartir</value>
+  </data>
+  <data name="Nav_Trash" xml:space="preserve">
+    <value>Papelera</value>
+  </data>
+  <data name="Nav_Vault" xml:space="preserve">
+    <value>Bóveda</value>
+  </data>
+  <data name="Recovery_Acknowledge" xml:space="preserve">
+    <value>Ya los guardé</value>
+  </data>
+  <data name="Recovery_FileType" xml:space="preserve">
+    <value>Archivo de texto</value>
+  </data>
+  <data name="Recovery_SaveToFile" xml:space="preserve">
+    <value>Guardar en archivo</value>
+  </data>
+  <data name="Recovery_Title" xml:space="preserve">
+    <value>Códigos de recuperación</value>
+  </data>
+  <data name="Recovery_Warning" xml:space="preserve">
+    <value>Estos seis códigos se muestran una sola vez. Cada uno abre la bóveda por sí solo, así que guárdalos sin conexión y fuera de este equipo.</value>
+  </data>
+  <data name="Settings_Animations" xml:space="preserve">
+    <value>Animaciones</value>
+  </data>
+  <data name="Settings_AutoLock" xml:space="preserve">
+    <value>Bloqueo automático tras (minutos)</value>
+  </data>
+  <data name="Settings_AutoLock_Description" xml:space="preserve">
+    <value>Cero desactiva el bloqueo automático.</value>
+  </data>
+  <data name="Settings_Backup_Description" xml:space="preserve">
+    <value>Exporta todas las entradas a un único archivo cifrado, o vuelve a importarlo. El archivo se sella con una frase de paso que tú eliges, independiente de Windows, así que puede restaurarse en otro equipo.</value>
+  </data>
+  <data name="Settings_Backup_Warning" xml:space="preserve">
+    <value>Quien tenga el archivo y la frase de paso tiene tus contraseñas. Guárdalo en consecuencia.</value>
+  </data>
+  <data name="Settings_BackupsLocation" xml:space="preserve">
+    <value>Carpeta de copias</value>
+  </data>
+  <data name="Settings_ClipboardClear" xml:space="preserve">
+    <value>Limpiar portapapeles tras (segundos)</value>
+  </data>
+  <data name="Settings_ClipboardClear_Description" xml:space="preserve">
+    <value>Cero deja el portapapeles intacto.</value>
+  </data>
+  <data name="Settings_DatabaseLocation" xml:space="preserve">
+    <value>Base de datos</value>
+  </data>
+  <data name="Settings_Developer" xml:space="preserve">
+    <value>Desarrollador</value>
+  </data>
+  <data name="Settings_Error_ExportFailed" xml:space="preserve">
+    <value>No se pudo escribir el archivo.</value>
+  </data>
+  <data name="Settings_Error_ImportFailed" xml:space="preserve">
+    <value>No se pudo leer el archivo. Revisa la frase de paso.</value>
+  </data>
+  <data name="Settings_Error_VaultLocked" xml:space="preserve">
+    <value>Primero desbloquea la bóveda.</value>
+  </data>
+  <data name="Settings_Error_WeakPassphrase" xml:space="preserve">
+    <value>La frase de paso debe tener al menos 12 caracteres.</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Exportar bóveda</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importar archivo</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Settings_Language_System" xml:space="preserve">
+    <value>Seguir a Windows</value>
+  </data>
+  <data name="Settings_LockOnSessionLock" xml:space="preserve">
+    <value>Bloquear cuando Windows se bloquea</value>
+  </data>
+  <data name="Settings_PasswordAge" xml:space="preserve">
+    <value>Avisar de contraseñas con más de (días)</value>
+  </data>
+  <data name="Settings_Recovery_Description" xml:space="preserve">
+    <value>Cada código abre la bóveda una vez, incluso si Windows o tu PIN cambian. Generar un juego nuevo invalida el anterior.</value>
+  </data>
+  <data name="Settings_Recovery_Regenerate" xml:space="preserve">
+    <value>Generar códigos nuevos</value>
+  </data>
+  <data name="Settings_Recovery_Remaining" xml:space="preserve">
+    <value>códigos sin usar</value>
+  </data>
+  <data name="Settings_RestartRequired" xml:space="preserve">
+    <value>Reinicia Keyward para aplicar el cambio de idioma.</value>
+  </data>
+  <data name="Settings_Section_About" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+  <data name="Settings_Section_Appearance" xml:space="preserve">
+    <value>Apariencia</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Importar y exportar</value>
+  </data>
+  <data name="Settings_Section_Recovery" xml:space="preserve">
+    <value>Códigos de recuperación</value>
+  </data>
+  <data name="Settings_Section_Security" xml:space="preserve">
+    <value>Seguridad</value>
+  </data>
+  <data name="Settings_Status_Exported" xml:space="preserve">
+    <value>Bóveda exportada.</value>
+  </data>
+  <data name="Settings_Status_Imported" xml:space="preserve">
+    <value>{0} entradas importadas.</value>
+  </data>
+  <data name="Settings_Status_RecoveryCodesIssued" xml:space="preserve">
+    <value>Se generaron nuevos códigos de recuperación.</value>
+  </data>
+  <data name="Settings_Status_Saved" xml:space="preserve">
+    <value>Ajustes guardados.</value>
+  </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>Seguridad, apariencia, copias de seguridad y recuperación.</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Settings_Theme_Dark" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="Settings_Theme_Default" xml:space="preserve">
+    <value>Seguir a Windows</value>
+  </data>
+  <data name="Settings_Theme_Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Versión</value>
+  </data>
+  <data name="Share_AddContact_Explanation" xml:space="preserve">
+    <value>El nombre que trae la tarjeta es como se llamó quien la envió. Usa el que vayas a reconocer.</value>
+  </data>
+  <data name="Share_AddContact_Name" xml:space="preserve">
+    <value>Nombre para este contacto</value>
+  </data>
+  <data name="Share_AddContact_Title" xml:space="preserve">
+    <value>Añadir contacto</value>
+  </data>
+  <data name="Share_Card_Explanation" xml:space="preserve">
+    <value>La tarjeta solo lleva tus claves públicas. Es seguro enviarla, y no le sirve de nada a quien no tenga tu bóveda.</value>
+  </data>
+  <data name="Share_Card_FileType" xml:space="preserve">
+    <value>Tarjeta de identidad Keyward</value>
+  </data>
+  <data name="Share_Card_Label" xml:space="preserve">
+    <value>Nombre que va en la tarjeta</value>
+  </data>
+  <data name="Share_Card_Title" xml:space="preserve">
+    <value>Exportar tarjeta de identidad</value>
+  </data>
+  <data name="Share_Contact_Removed" xml:space="preserve">
+    <value>Contacto eliminado</value>
+  </data>
+  <data name="Share_Contact_Unverified" xml:space="preserve">
+    <value>Sin verificar</value>
+  </data>
+  <data name="Share_Contact_Verified" xml:space="preserve">
+    <value>Verificado</value>
+  </data>
+  <data name="Share_Contacts_Add" xml:space="preserve">
+    <value>Añadir desde tarjeta</value>
+  </data>
+  <data name="Share_Contacts_Delete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Share_Contacts_Empty" xml:space="preserve">
+    <value>Todavía no hay contactos. Pídele a un compañero su tarjeta de identidad para añadirlo.</value>
+  </data>
+  <data name="Share_Contacts_RotationList" xml:space="preserve">
+    <value>Qué tiene</value>
+  </data>
+  <data name="Share_Contacts_Section" xml:space="preserve">
+    <value>Contactos</value>
+  </data>
+  <data name="Share_Contacts_Verify" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+  <data name="Share_DeleteContact_Message" xml:space="preserve">
+    <value>Ya no podrás enviarle nada. El registro de lo que ya se le envió se conserva, para que sigas viendo qué hay que rotar.</value>
+  </data>
+  <data name="Share_DeleteContact_Title" xml:space="preserve">
+    <value>¿Eliminar este contacto?</value>
+  </data>
+  <data name="Share_Direction_Received" xml:space="preserve">
+    <value>Recibido</value>
+  </data>
+  <data name="Share_Direction_Sent" xml:space="preserve">
+    <value>Enviado</value>
+  </data>
+  <data name="Share_FileType" xml:space="preserve">
+    <value>Envío Keyward</value>
+  </data>
+  <data name="Share_History_Description" xml:space="preserve">
+    <value>Cada entrada que ha cruzado entre esta bóveda y otra persona.</value>
+  </data>
+  <data name="Share_History_Empty" xml:space="preserve">
+    <value>Todavía no se ha compartido nada.</value>
+  </data>
+  <data name="Share_History_Section" xml:space="preserve">
+    <value>Historial</value>
+  </data>
+  <data name="Share_Identity_Description" xml:space="preserve">
+    <value>Tu identidad es a lo que tus compañeros cifran los secretos. Mándales tu tarjeta para que puedan añadirte.</value>
+  </data>
+  <data name="Share_Identity_Export" xml:space="preserve">
+    <value>Exportar mi tarjeta</value>
+  </data>
+  <data name="Share_Identity_Fingerprint" xml:space="preserve">
+    <value>Tu identidad</value>
+  </data>
+  <data name="Share_Identity_Rotate" xml:space="preserve">
+    <value>Empezar una identidad nueva</value>
+  </data>
+  <data name="Share_Identity_Section" xml:space="preserve">
+    <value>Tu identidad</value>
+  </data>
+  <data name="Share_Receive_Checkbox" xml:space="preserve">
+    <value>Sé quién envió este archivo</value>
+  </data>
+  <data name="Share_Receive_Count" xml:space="preserve">
+    <value>Entradas en este archivo</value>
+  </data>
+  <data name="Share_Receive_EntryCount" xml:space="preserve">
+    <value>{0} entradas</value>
+  </data>
+  <data name="Share_Receive_Fingerprint" xml:space="preserve">
+    <value>Dígitos de verificación</value>
+  </data>
+  <data name="Share_Receive_Import" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="Share_Receive_NotForYou" xml:space="preserve">
+    <value>Este archivo se cifró a otra identidad. Solo puede abrirlo la bóveda a la que iba dirigido.</value>
+  </data>
+  <data name="Share_Receive_NotForYou_Title" xml:space="preserve">
+    <value>No va dirigido a esta bóveda</value>
+  </data>
+  <data name="Share_Receive_Sender" xml:space="preserve">
+    <value>Firmado por</value>
+  </data>
+  <data name="Share_Receive_Stranger" xml:space="preserve">
+    <value>Quien lo envía no está en tus contactos. La firma es válida, pero nada aquí dice de quién es esa firma.</value>
+  </data>
+  <data name="Share_Receive_Title" xml:space="preserve">
+    <value>Archivo recibido</value>
+  </data>
+  <data name="Share_Receive_UnknownSender" xml:space="preserve">
+    <value>Alguien que no está en tus contactos</value>
+  </data>
+  <data name="Share_Receive_Unverified" xml:space="preserve">
+    <value>Nunca has verificado a este contacto. Compara los dígitos con él antes de fiarte de lo que llega.</value>
+  </data>
+  <data name="Share_Rotate_Confirm" xml:space="preserve">
+    <value>Empezar identidad nueva</value>
+  </data>
+  <data name="Share_Rotate_Message" xml:space="preserve">
+    <value>Todos tus contactos volverán a aparecer sin verificar y tendrán que comparar los dígitos contigo otra vez. Los archivos ya cifrados a tu identidad anterior dejarán de poder abrirse.</value>
+  </data>
+  <data name="Share_Rotate_Title" xml:space="preserve">
+    <value>¿Empezar una identidad nueva?</value>
+  </data>
+  <data name="Share_Rotation_Empty" xml:space="preserve">
+    <value>No se le ha enviado nada a este contacto.</value>
+  </data>
+  <data name="Share_Rotation_Explanation" xml:space="preserve">
+    <value>Estas entradas están en sus manos. Si se va, estas son las que hay que cambiar.</value>
+  </data>
+  <data name="Share_Rotation_Title" xml:space="preserve">
+    <value>En manos de {0}</value>
+  </data>
+  <data name="Share_Send_Continue" xml:space="preserve">
+    <value>Elegir archivo</value>
+  </data>
+  <data name="Share_Send_Instructions" xml:space="preserve">
+    <value>Elige las entradas que vas a enviar.</value>
+  </data>
+  <data name="Share_Send_NothingToSend" xml:space="preserve">
+    <value>No hay entradas que enviar.</value>
+  </data>
+  <data name="Share_Send_Recipient" xml:space="preserve">
+    <value>Cifrando para</value>
+  </data>
+  <data name="Share_Send_Title" xml:space="preserve">
+    <value>Enviar entradas</value>
+  </data>
+  <data name="Share_Send_Unverified" xml:space="preserve">
+    <value>Nunca has verificado a este contacto. Si su tarjeta fue sustituida en el camino, este archivo acaba en manos de quien la sustituyó.</value>
+  </data>
+  <data name="Share_Send_Warning" xml:space="preserve">
+    <value>Solo esa persona puede abrir el archivo. No necesita frase de paso, así que mándalo por donde quieras.</value>
+  </data>
+  <data name="Share_Status_CardExported" xml:space="preserve">
+    <value>Tarjeta de identidad guardada.</value>
+  </data>
+  <data name="Share_Status_ContactAdded" xml:space="preserve">
+    <value>«{0}» añadido. Verifícalo antes de enviarle nada.</value>
+  </data>
+  <data name="Share_Status_ContactDeleted" xml:space="preserve">
+    <value>Contacto eliminado.</value>
+  </data>
+  <data name="Share_Status_Received" xml:space="preserve">
+    <value>{0} entradas importadas.</value>
+  </data>
+  <data name="Share_Status_Rotated" xml:space="preserve">
+    <value>Identidad nueva creada. Hay que volver a verificar a todos los contactos.</value>
+  </data>
+  <data name="Share_Status_Sent" xml:space="preserve">
+    <value>{0} entradas cifradas y guardadas.</value>
+  </data>
+  <data name="Share_Status_Verified" xml:space="preserve">
+    <value>Contacto verificado.</value>
+  </data>
+  <data name="Share_Subtitle" xml:space="preserve">
+    <value>Pasarle un secreto a un compañero sin mandarle una frase de paso.</value>
+  </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>Compartir</value>
+  </data>
+  <data name="Share_Transfer_Description" xml:space="preserve">
+    <value>Un archivo enviado solo puede abrirlo el contacto para el que se cifró.</value>
+  </data>
+  <data name="Share_Transfer_Receive" xml:space="preserve">
+    <value>Abrir archivo recibido</value>
+  </data>
+  <data name="Share_Transfer_Section" xml:space="preserve">
+    <value>Enviar y recibir</value>
+  </data>
+  <data name="Share_Transfer_Send" xml:space="preserve">
+    <value>Enviar entradas</value>
+  </data>
+  <data name="Share_Verify_Checkbox" xml:space="preserve">
+    <value>He comparado estos dígitos con esa persona fuera de aquí</value>
+  </data>
+  <data name="Share_Verify_Confirm" xml:space="preserve">
+    <value>Los dígitos coinciden</value>
+  </data>
+  <data name="Share_Verify_Instructions" xml:space="preserve">
+    <value>Léele estos dígitos a tu contacto. Él ve exactamente los mismos. Si coinciden, no hay nadie en medio.</value>
+  </data>
+  <data name="Share_Verify_Title" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+  <data name="Share_Verify_Warning" xml:space="preserve">
+    <value>Compáralos por teléfono o en persona, no por el canal que usasteis para intercambiar las tarjetas. Quien haya sustituido las tarjetas también controla ese canal.</value>
+  </data>
+  <data name="Shell_Lock" xml:space="preserve">
+    <value>Bloquear</value>
+  </data>
+  <data name="Shell_LockTooltip" xml:space="preserve">
+    <value>Bloquear la bóveda y limpiar el portapapeles</value>
+  </data>
+  <data name="Strength_Empty" xml:space="preserve">
+    <value>Sin contraseña</value>
+  </data>
+  <data name="Strength_Fair" xml:space="preserve">
+    <value>Aceptable</value>
+  </data>
+  <data name="Strength_Strong" xml:space="preserve">
+    <value>Fuerte</value>
+  </data>
+  <data name="Strength_VeryStrong" xml:space="preserve">
+    <value>Muy fuerte</value>
+  </data>
+  <data name="Strength_VeryWeak" xml:space="preserve">
+    <value>Muy débil</value>
+  </data>
+  <data name="Strength_Weak" xml:space="preserve">
+    <value>Débil</value>
+  </data>
+  <data name="Time_Days" xml:space="preserve">
+    <value>hace {0} d</value>
+  </data>
+  <data name="Time_Hours" xml:space="preserve">
+    <value>hace {0} h</value>
+  </data>
+  <data name="Time_JustNow" xml:space="preserve">
+    <value>hace un momento</value>
+  </data>
+  <data name="Time_Minutes" xml:space="preserve">
+    <value>hace {0} min</value>
+  </data>
+  <data name="Trash_Confirm_Empty_Action" xml:space="preserve">
+    <value>Borrar todo</value>
+  </data>
+  <data name="Trash_Confirm_Empty_Message" xml:space="preserve">
+    <value>Todas las entradas de la papelera se borrarán ahora mismo. No se puede deshacer, y la aplicación no guarda ninguna copia de ellas.</value>
+  </data>
+  <data name="Trash_Confirm_Empty_Title" xml:space="preserve">
+    <value>¿Vaciar la papelera?</value>
+  </data>
+  <data name="Trash_Confirm_Erase_Action" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="Trash_Confirm_Erase_Message" xml:space="preserve">
+    <value>Esta entrada se borrará ahora mismo en lugar de esperar los días que le quedan. No se puede deshacer.</value>
+  </data>
+  <data name="Trash_Confirm_Erase_Title" xml:space="preserve">
+    <value>¿Borrar esta entrada?</value>
+  </data>
+  <data name="Trash_DaysRemaining" xml:space="preserve">
+    <value>Quedan {0} días</value>
+  </data>
+  <data name="Trash_Empty" xml:space="preserve">
+    <value>Vaciar papelera</value>
+  </data>
+  <data name="Trash_Empty_Description" xml:space="preserve">
+    <value>La papelera está vacía.</value>
+  </data>
+  <data name="Trash_EraseSelected" xml:space="preserve">
+    <value>Borrar ahora</value>
+  </data>
+  <data name="Trash_LastDay" xml:space="preserve">
+    <value>Último día</value>
+  </data>
+  <data name="Trash_Restore" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="Trash_Retention" xml:space="preserve">
+    <value>Una entrada eliminada se queda aquí {0} días, y después se borra definitivamente.</value>
+  </data>
+  <data name="Trash_Status_Emptied" xml:space="preserve">
+    <value>{0} entradas borradas.</value>
+  </data>
+  <data name="Trash_Status_Erased" xml:space="preserve">
+    <value>«{0}» se borró definitivamente.</value>
+  </data>
+  <data name="Trash_Status_Restored" xml:space="preserve">
+    <value>«{0}» vuelve a estar en la bóveda.</value>
+  </data>
+  <data name="Trash_Title" xml:space="preserve">
+    <value>Papelera</value>
+  </data>
+  <data name="Vault_AllFolders" xml:space="preserve">
+    <value>Todas las carpetas</value>
+  </data>
+  <data name="Vault_FolderFilter" xml:space="preserve">
+    <value>Filtrar por carpeta</value>
+  </data>
+  <data name="Vault_Delete_Message" xml:space="preserve">
+    <value>La entrada se mueve a la papelera, donde puedes recuperarla durante 30 días.</value>
+  </data>
+  <data name="Vault_Delete_Title" xml:space="preserve">
+    <value>Eliminar entrada</value>
+  </data>
+  <data name="Vault_Empty" xml:space="preserve">
+    <value>Tu bóveda está vacía. Crea la primera entrada para empezar.</value>
+  </data>
+  <data name="Vault_FavoritesOnly" xml:space="preserve">
+    <value>Solo favoritos</value>
+  </data>
+  <data name="Vault_NewEntry" xml:space="preserve">
+    <value>Nueva entrada</value>
+  </data>
+  <data name="Vault_NoSelection" xml:space="preserve">
+    <value>Selecciona una entrada para ver sus detalles.</value>
+  </data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve">
+    <value>Buscar por nombre, usuario o dirección</value>
+  </data>
+  <data name="Vault_Status_Deleted" xml:space="preserve">
+    <value>Entrada movida a la papelera.</value>
+  </data>
+  <data name="Vault_Status_PasswordCopied" xml:space="preserve">
+    <value>Contraseña copiada. El portapapeles se limpia en {0} s.</value>
+  </data>
+  <data name="Vault_Status_TotpCopied" xml:space="preserve">
+    <value>Código copiado. Se borra del portapapeles al caducar.</value>
+  </data>
+  <data name="Vault_Status_UsernameCopied" xml:space="preserve">
+    <value>Usuario copiado.</value>
+  </data>
+  <data name="Vault_Title" xml:space="preserve">
+    <value>Bóveda</value>
+  </data>
+  <data name="Vault_ToggleFavorite" xml:space="preserve">
+    <value>Favorito</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Abrir Keyward</value>
+  </data>
+  <data name="Editor_Error_ExpiryDateRequired" xml:space="preserve">
+    <value>Elige una fecha de caducidad o selecciona otra opción.</value>
+  </data>
+  <data name="Editor_Rotate" xml:space="preserve">
+    <value>Rotar clave</value>
+  </data>
+  <data name="Editor_RotationCount" xml:space="preserve">
+    <value>{0} claves anteriores archivadas</value>
+  </data>
+  <data name="Editor_Rotation_Reason" xml:space="preserve">
+    <value>Rotada desde Keyward</value>
+  </data>
+  <data name="Editor_Status_Rotated" xml:space="preserve">
+    <value>Clave rotada. La anterior queda archivada con su fecha de retiro.</value>
+  </data>
+  <data name="Environment_Development" xml:space="preserve">
+    <value>Desarrollo</value>
+  </data>
+  <data name="Environment_Production" xml:space="preserve">
+    <value>Producción</value>
+  </data>
+  <data name="Environment_Staging" xml:space="preserve">
+    <value>Pruebas</value>
+  </data>
+  <data name="Environment_Unspecified" xml:space="preserve">
+    <value>Sin especificar</value>
+  </data>
+  <data name="Expiry_Date" xml:space="preserve">
+    <value>Caduca en una fecha</value>
+  </data>
+  <data name="Expiry_Hint" xml:space="preserve">
+    <value>Elige perpetua para claves que no controlas y no puedes rotar, y así la auditoría deja de marcarlas.</value>
+  </data>
+  <data name="Expiry_Inherit" xml:space="preserve">
+    <value>Usar el umbral global</value>
+  </data>
+  <data name="Expiry_Never" xml:space="preserve">
+    <value>Perpetua, no avisar nunca</value>
+  </data>
+  <data name="Expiry_PickDate" xml:space="preserve">
+    <value>Elige una fecha</value>
+  </data>
+  <data name="Field_ApiKey" xml:space="preserve">
+    <value>Clave</value>
+  </data>
+  <data name="Field_Environment" xml:space="preserve">
+    <value>Entorno</value>
+  </data>
+  <data name="Field_Expiry" xml:space="preserve">
+    <value>Caducidad</value>
+  </data>
+  <data name="Field_KeyFormat" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="Field_KeyPrefix" xml:space="preserve">
+    <value>Prefijo</value>
+  </data>
+  <data name="Field_Kind" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Field_Scopes" xml:space="preserve">
+    <value>Scopes y permisos</value>
+  </data>
+  <data name="Health_Expired" xml:space="preserve">
+    <value>Caducadas</value>
+  </data>
+  <data name="Health_Expiring" xml:space="preserve">
+    <value>Por caducar</value>
+  </data>
+  <data name="Health_Issue_Expired" xml:space="preserve">
+    <value>La credencial pasó su fecha de caducidad.</value>
+  </data>
+  <data name="Health_Issue_ExpiringSoon" xml:space="preserve">
+    <value>La credencial caduca pronto.</value>
+  </data>
+  <data name="Kind_ApiKey" xml:space="preserve">
+    <value>Clave de API</value>
+  </data>
+  <data name="Kind_Login" xml:space="preserve">
+    <value>Inicio de sesión</value>
+  </data>
+  <data name="Kind_SecureNote" xml:space="preserve">
+    <value>Nota segura</value>
+  </data>
+</root>

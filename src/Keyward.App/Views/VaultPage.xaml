@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Keyward.App.Views.VaultPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:vm="using:Keyward.App.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Transitions>
+        <TransitionCollection>
+            <EntranceThemeTransition FromVerticalOffset="24" />
+        </TransitionCollection>
+    </Page.Transitions>
+
+    <Grid x:Name="LayoutRoot" Padding="{StaticResource PagePadding}" RowSpacing="16">
+
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <!-- Side by side on a normal window. -->
+                <VisualState x:Name="WideLayout">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="1080" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+
+                <!-- Still two panes, with a narrower list. -->
+                <VisualState x:Name="MediumLayout">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="820" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ListColumn.Width" Value="300" />
+                    </VisualState.Setters>
+                </VisualState>
+
+                <!-- Stacked: the list on top, the details underneath. -->
+                <VisualState x:Name="NarrowLayout">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ListColumn.Width" Value="*" />
+                        <Setter Target="DetailColumn.Width" Value="0" />
+                        <Setter Target="ListRow.Height" Value="260" />
+                        <Setter Target="DetailRow.Height" Value="*" />
+                        <Setter Target="ListCard.Margin" Value="0" />
+                        <Setter Target="DetailCard.(Grid.Row)" Value="2" />
+                        <Setter Target="DetailCard.(Grid.Column)" Value="0" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition x:Name="ListRow" Height="*" />
+            <RowDefinition x:Name="DetailRow" Height="0" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="ListColumn" Width="360" />
+            <ColumnDefinition x:Name="DetailColumn" Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2" Spacing="12">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{infra:Localize Key=Vault_Title}" />
+
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <AutoSuggestBox
+                    Grid.Column="0"
+                    QueryIcon="Find"
+                    Text="{x:Bind ViewModel.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    PlaceholderText="{infra:Localize Key=Vault_SearchPlaceholder}" />
+
+                <ComboBox
+                    Grid.Column="1"
+                    MinWidth="150"
+                    ItemsSource="{x:Bind ViewModel.FolderFilters}"
+                    SelectedItem="{x:Bind ViewModel.SelectedFolderFilter, Mode=TwoWay}"
+                    ToolTipService.ToolTip="{infra:Localize Key=Vault_FolderFilter}" />
+
+                <Button
+                    Grid.Column="2"
+                    Click="OnManageFoldersClick"
+                    ToolTipService.ToolTip="{infra:Localize Key=Folders_Manage}">
+                    <FontIcon FontSize="14" Glyph="&#xE8F4;" />
+                </Button>
+
+                <ToggleButton
+                    Grid.Column="3"
+                    IsChecked="{x:Bind ViewModel.ShowFavoritesOnly, Mode=TwoWay}"
+                    ToolTipService.ToolTip="{infra:Localize Key=Vault_FavoritesOnly}">
+                    <FontIcon FontSize="14" Glyph="&#xE734;" />
+                </ToggleButton>
+
+                <Button
+                    Grid.Column="4"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Command="{x:Bind ViewModel.CreateEntryCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon FontSize="14" Glyph="&#xE710;" />
+                        <TextBlock Text="{infra:Localize Key=Vault_NewEntry}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </StackPanel>
+
+        <Border
+            x:Name="ListCard"
+            Grid.Row="1"
+            Grid.Column="0"
+            Style="{StaticResource CardBorderStyle}"
+            Padding="6"
+            Margin="0,0,16,0">
+            <Grid>
+                <ListView
+                    x:Name="EntriesList"
+                    ItemsSource="{x:Bind ViewModel.Items}"
+                    SelectedItem="{x:Bind ViewModel.SelectedItem, Mode=TwoWay}"
+                    SelectionMode="Single">
+
+                    <ListView.ItemContainerTransitions>
+                        <TransitionCollection>
+                            <AddDeleteThemeTransition />
+                            <ReorderThemeTransition />
+                        </TransitionCollection>
+                    </ListView.ItemContainerTransitions>
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CredentialListItem">
+                            <Grid Padding="4,8" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border
+                                    Width="36"
+                                    Height="36"
+                                    CornerRadius="18"
+                                    Background="{ThemeResource AvatarBackgroundBrush}">
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Foreground="{ThemeResource AvatarForegroundBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Text="{x:Bind Initials}" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock
+                                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                                        TextTrimming="CharacterEllipsis"
+                                        Text="{x:Bind Title, Mode=OneWay}" />
+                                    <TextBlock
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        TextTrimming="CharacterEllipsis"
+                                        Text="{x:Bind Username, Mode=OneWay}" />
+                                </StackPanel>
+
+                                <FontIcon
+                                    Grid.Column="2"
+                                    FontSize="14"
+                                    Glyph="&#xE735;"
+                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                    Visibility="{x:Bind IsFavorite, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <StackPanel
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Spacing="10"
+                    Visibility="{x:Bind ViewModel.HasEntries, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}">
+                    <FontIcon
+                        FontSize="30"
+                        Glyph="&#xE8F1;"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <TextBlock
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                        MaxWidth="220"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{infra:Localize Key=Vault_Empty}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border x:Name="DetailCard" Grid.Row="1" Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+            <Grid>
+                <ScrollViewer
+                    VerticalScrollBarVisibility="Auto"
+                    Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Spacing="18">
+                        <StackPanel.ChildrenTransitions>
+                            <TransitionCollection>
+                                <EntranceThemeTransition FromHorizontalOffset="24" FromVerticalOffset="0" />
+                            </TransitionCollection>
+                        </StackPanel.ChildrenTransitions>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock
+                                Style="{StaticResource SubtitleTextBlockStyle}"
+                                TextWrapping="Wrap"
+                                Text="{x:Bind ViewModel.SelectedItem.Title, Mode=OneWay}" />
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{x:Bind ViewModel.SelectedItem.UpdatedAt, Mode=OneWay, Converter={StaticResource RelativeDate}}" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Field_Username}" />
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox
+                                    IsReadOnly="True"
+                                    Text="{x:Bind ViewModel.SelectedItem.Username, Mode=OneWay}" />
+                                <Button
+                                    Grid.Column="1"
+                                    Command="{x:Bind ViewModel.CopyUsernameCommand}"
+                                    ToolTipService.ToolTip="{infra:Localize Key=Common_Copy}">
+                                    <FontIcon FontSize="14" Glyph="&#xE8C8;" />
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Field_Password}" />
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox
+                                    IsReadOnly="True"
+                                    FontFamily="Consolas"
+                                    Text="{x:Bind ViewModel.RevealedPassword, Mode=OneWay}" />
+
+                                <ToggleButton
+                                    Grid.Column="1"
+                                    IsChecked="{x:Bind ViewModel.IsPasswordRevealed, Mode=TwoWay}"
+                                    ToolTipService.ToolTip="{infra:Localize Key=Common_Reveal}">
+                                    <FontIcon FontSize="14" Glyph="&#xE7B3;" />
+                                </ToggleButton>
+
+                                <Button
+                                    Grid.Column="2"
+                                    Command="{x:Bind ViewModel.CopyPasswordCommand}"
+                                    ToolTipService.ToolTip="{infra:Localize Key=Common_Copy}">
+                                    <FontIcon FontSize="14" Glyph="&#xE8C8;" />
+                                </Button>
+                            </Grid>
+
+                            <ProgressBar
+                                Height="6"
+                                Minimum="0"
+                                Maximum="100"
+                                Foreground="{x:Bind ViewModel.SelectedItem.Strength, Mode=OneWay, Converter={StaticResource StrengthToBrush}}"
+                                Value="{x:Bind ViewModel.SelectedItem.Strength, Mode=OneWay, Converter={StaticResource StrengthToPercent}}" />
+
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{x:Bind ViewModel.SelectedItem.Strength, Mode=OneWay, Converter={StaticResource StrengthToLabel}}" />
+                        </StackPanel>
+
+                        <StackPanel
+                            Spacing="4"
+                            Visibility="{x:Bind ViewModel.HasTotp, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Field_Totp}" />
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox
+                                    IsReadOnly="True"
+                                    FontFamily="Consolas"
+                                    FontSize="18"
+                                    Text="{x:Bind ViewModel.TotpCode, Mode=OneWay}" />
+
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    MinWidth="34"
+                                    TextAlignment="Center"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="{x:Bind ViewModel.TotpSecondsRemaining, Mode=OneWay}" />
+
+                                <Button
+                                    Grid.Column="2"
+                                    Command="{x:Bind ViewModel.CopyTotpCommand}"
+                                    ToolTipService.ToolTip="{infra:Localize Key=Common_Copy}">
+                                    <FontIcon FontSize="14" Glyph="&#xE8C8;" />
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel
+                            Spacing="4"
+                            Visibility="{x:Bind ViewModel.SelectedItem.Url, Mode=OneWay, Converter={StaticResource StringToVisibility}}">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Field_Url}" />
+                            <TextBox IsReadOnly="True" Text="{x:Bind ViewModel.SelectedItem.Url, Mode=OneWay}" />
+                        </StackPanel>
+
+                        <!-- Custom fields, so they are readable without opening the editor. -->
+                        <StackPanel
+                            Spacing="8"
+                            Visibility="{x:Bind ViewModel.HasCustomFields, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock
+                                Style="{StaticResource FieldLabelStyle}"
+                                Text="{infra:Localize Key=Editor_CustomFields}" />
+
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.CustomFields, Mode=OneWay}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:CustomFieldView">
+                                        <StackPanel Margin="0,0,0,8" Spacing="2">
+                                            <TextBlock
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                Text="{x:Bind Name}" />
+                                            <TextBox IsReadOnly="True" Text="{x:Bind DisplayValue, Mode=OneWay}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <StackPanel
+                            Spacing="4"
+                            Visibility="{x:Bind ViewModel.SelectedItem.Notes, Mode=OneWay, Converter={StaticResource StringToVisibility}}">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Field_Notes}" />
+                            <TextBox
+                                IsReadOnly="True"
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"
+                                MaxHeight="180"
+                                Text="{x:Bind ViewModel.SelectedItem.Notes, Mode=OneWay}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                Style="{StaticResource AccentButtonStyle}"
+                                Command="{x:Bind ViewModel.EditEntryCommand}"
+                                Content="{infra:Localize Key=Common_Edit}" />
+                            <Button
+                                Command="{x:Bind ViewModel.ToggleFavoriteCommand}"
+                                Content="{infra:Localize Key=Vault_ToggleFavorite}" />
+                            <Button
+                                Click="OnDeleteClicked"
+                                Content="{infra:Localize Key=Common_Delete}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <StackPanel
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Spacing="10"
+                    Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}">
+                    <FontIcon
+                        FontSize="30"
+                        Glyph="&#xE946;"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <TextBlock
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{infra:Localize Key=Vault_NoSelection}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <InfoBar
+            Grid.Row="1"
+            Grid.RowSpan="2"
+            Grid.ColumnSpan="2"
+            VerticalAlignment="Bottom"
+            IsOpen="{x:Bind ViewModel.StatusMessage, Mode=OneWay, Converter={StaticResource StringToBool}}"
+            IsClosable="True"
+            Severity="Success"
+            Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" />
+
+    </Grid>
+</Page>

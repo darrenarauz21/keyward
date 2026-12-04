@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Keyward.App.Views.SharePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:vm="using:Keyward.App.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Transitions>
+        <TransitionCollection>
+            <EntranceThemeTransition FromVerticalOffset="24" />
+        </TransitionCollection>
+    </Page.Transitions>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="{StaticResource PagePadding}" MaxWidth="860" HorizontalAlignment="Left" Spacing="18">
+
+            <StackPanel>
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="{infra:Localize Key=Share_Title}" />
+                <TextBlock Style="{StaticResource PageSubtitleStyle}" Text="{infra:Localize Key=Share_Subtitle}" />
+            </StackPanel>
+
+            <!-- Identity -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{infra:Localize Key=Share_Identity_Section}" />
+
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{infra:Localize Key=Share_Identity_Description}" />
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Share_Identity_Fingerprint}" />
+                        <TextBlock
+                            IsTextSelectionEnabled="True"
+                            TextWrapping="Wrap"
+                            FontFamily="Consolas"
+                            Text="{x:Bind ViewModel.MyFingerprint, Mode=OneWay}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Style="{StaticResource AccentButtonStyle}" Click="OnExportCardClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE72D;" />
+                                <TextBlock Text="{infra:Localize Key=Share_Identity_Export}" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Click="OnRotateClick" Content="{infra:Localize Key=Share_Identity_Rotate}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Contacts -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{infra:Localize Key=Share_Contacts_Section}" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Click="OnAddContactClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE710;" />
+                                <TextBlock Text="{infra:Localize Key=Share_Contacts_Add}" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button
+                            Click="OnVerifyClick"
+                            IsEnabled="{x:Bind ViewModel.CanVerifySelection, Mode=OneWay}"
+                            Content="{infra:Localize Key=Share_Contacts_Verify}" />
+
+                        <Button
+                            Click="OnRotationListClick"
+                            IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}"
+                            Content="{infra:Localize Key=Share_Contacts_RotationList}" />
+
+                        <Button
+                            Click="OnDeleteContactClick"
+                            IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}"
+                            Content="{infra:Localize Key=Share_Contacts_Delete}" />
+                    </StackPanel>
+
+                    <ListView
+                        MaxHeight="240"
+                        SelectionMode="Single"
+                        ItemsSource="{x:Bind ViewModel.Contacts}"
+                        SelectedItem="{x:Bind ViewModel.SelectedContact, Mode=TwoWay}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ContactListItem">
+                                <Grid Padding="0,8" ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                                        TextTrimming="CharacterEllipsis"
+                                        Text="{x:Bind Name}" />
+
+                                    <!-- Worded, not just coloured: status has to survive a screenshot. -->
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Foreground="{x:Bind IsVerified, Converter={StaticResource VerifiedToBrush}}"
+                                        Text="{x:Bind Status}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        Visibility="{x:Bind ViewModel.HasContacts, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
+                        Text="{infra:Localize Key=Share_Contacts_Empty}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Send and receive -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{infra:Localize Key=Share_Transfer_Section}" />
+
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{infra:Localize Key=Share_Transfer_Description}" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="OnSendClick"
+                            IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE724;" />
+                                <TextBlock Text="{infra:Localize Key=Share_Transfer_Send}" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Click="OnReceiveClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE8B5;" />
+                                <TextBlock Text="{infra:Localize Key=Share_Transfer_Receive}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- History -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{infra:Localize Key=Share_History_Section}" />
+
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{infra:Localize Key=Share_History_Description}" />
+
+                    <ListView
+                        MaxHeight="260"
+                        SelectionMode="None"
+                        ItemsSource="{x:Bind ViewModel.History}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ShareHistoryItem">
+                                <Grid Padding="0,8" ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Spacing="2">
+                                        <TextBlock
+                                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                                            TextTrimming="CharacterEllipsis"
+                                            Text="{x:Bind Title}" />
+                                        <TextBlock
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                            TextTrimming="CharacterEllipsis"
+                                            Text="{x:Bind ContactName}" />
+                                    </StackPanel>
+
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Text="{x:Bind Direction}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        Visibility="{x:Bind ViewModel.HasHistory, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
+                        Text="{infra:Localize Key=Share_History_Empty}" />
+                </StackPanel>
+            </Border>
+
+            <InfoBar
+                IsOpen="{x:Bind ViewModel.StatusMessage, Mode=OneWay, Converter={StaticResource StringToBool}}"
+                IsClosable="True"
+                Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" />
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

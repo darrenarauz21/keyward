@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Keyward.App.Views.ShareSendDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Keyward.App.Infrastructure"
+    xmlns:vm="using:Keyward.App.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    PrimaryButtonText="{infra:Localize Key=Share_Send_Continue}"
+    CloseButtonText="{infra:Localize Key=Common_Cancel}"
+    DefaultButton="Primary"
+    Title="{infra:Localize Key=Share_Send_Title}">
+
+    <StackPanel MaxWidth="460" MinWidth="320" Spacing="14">
+
+        <StackPanel Spacing="2">
+            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{infra:Localize Key=Share_Send_Recipient}" />
+            <TextBlock
+                x:Name="RecipientText"
+                Style="{StaticResource BodyStrongTextBlockStyle}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Sending to someone never verified is allowed, but never silent. -->
+        <InfoBar
+            x:Name="UnverifiedBar"
+            IsOpen="False"
+            IsClosable="False"
+            Severity="Warning"
+            Message="{infra:Localize Key=Share_Send_Unverified}" />
+
+        <TextBlock
+            TextWrapping="Wrap"
+            Style="{StaticResource CaptionTextBlockStyle}"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Text="{infra:Localize Key=Share_Send_Instructions}" />
+
+        <ListView
+            x:Name="EntriesList"
+            MaxHeight="300"
+            SelectionMode="Multiple"
+            SelectionChanged="OnSelectionChanged">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:SendableEntry">
+                    <StackPanel Padding="0,6" Spacing="2">
+                        <TextBlock
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            TextTrimming="CharacterEllipsis"
+                            Text="{x:Bind Title}" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                            TextTrimming="CharacterEllipsis"
+                            Text="{x:Bind Subtitle}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <InfoBar
+            IsOpen="True"
+            IsClosable="False"
+            Severity="Informational"
+            Message="{infra:Localize Key=Share_Send_Warning}" />
+
+    </StackPanel>
+</ContentDialog>
